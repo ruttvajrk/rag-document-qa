@@ -2,7 +2,7 @@
 
 Ask questions about your PDF documents and get answers grounded in their content, with the source file and page cited for every answer.
 
-**Live demo:** _add link after deployment_  
+**Live demo:** _The real demo link (after Step 4). For now, delete the line_  
 **Stack:** Python · FastAPI · Pinecone · Sentence Transformers · Groq API (GPT-OSS 120B) · SQLite · Docker
 
 ![Screenshot](docs/screenshot.png) <!-- add a screenshot to docs/ -->
@@ -140,7 +140,7 @@ Test set: 25 hand-written questions on 2 public PDFs (an HR grievance policy and
 | Retrieval hit rate (expected page in top-4) | 19/20 |
 | Answers fully correct (manually checked) | 17/20 |
 | Correct refusals on out-of-document questions | 5/5 |
-| Median / average response time | 1.16 s / 1.81 s (retrieval 0.57 s + generation 1.25 s), measured on _your processor_ |
+| Median / average response time | 1.16 s / 1.81 s (retrieval 0.57 s + generation 1.25 s), measured on Intel(R) Core(TM) i5-10300H CPU @ 2.50GHz (2.50 GHz), 8.00 GB (7.78 GB usable)_ |
 
 **Errors found:** the model once misread an exclusion list (answered that promotions are covered when the policy excludes them), and once retrieval returned a general rule instead of a specific exception on another page. One answer was incomplete.
 
