@@ -4,7 +4,7 @@ Ask questions about your PDF documents and get answers grounded in their content
 
 **Stack:** Python · FastAPI · LangGraph · LangChain · Pinecone · Sentence Transformers · BM25 · Groq API (GPT-OSS 120B) · SQLite · Docker · pytest · GitHub Actions
 
-**Results (original vector-only version):** 95% retrieval hit rate · 85% fully correct answers · 5/5 correct refusals · 1.16 s median response time
+**Results (25 hand-written questions, 2 PDFs):** hybrid LangGraph mode 20/20 retrieval hits · 5/5 correct refusals · 0 answerable questions declined · 1.1 s median response time (original vector-only mode: 15/20 hits, 3 declined)
 
 ![Screenshot](docs/screenshot.png)
 
@@ -77,7 +77,17 @@ python eval/compare.py                    # side-by-side table
 
 ### Version 2 results
 
-_Not measured yet._ Run the commands above with your own keys and paste the `compare.py` table here. `MIN_DENSE_SCORE` (default 0.15) is a starting value; `evaluate.py` prints each question's top score so the threshold can be tuned on real data.
+Measured with `eval/evaluate.py` on 25 hand-written questions over two PDFs (`iso27001.pdf` and `grasim-grievance-handling-policy-fy21.pdf`): 20 questions the documents answer and 5 they do not. A retrieval hit means the expected PDF page was among the sources returned.
+
+| measure | classic (vector only) | graph (hybrid + LangGraph) |
+|---|---|---|
+| retrieval hit rate | 15/20 | 20/20 |
+| correct refusals | 5/5 | 5/5 |
+| answerable but declined | 3 | 0 |
+| median response time | 1266 ms | 1141 ms |
+| avg retrieval time | 305 ms | 361 ms |
+
+Limits of this test: it is small, the questions were written by the author, one run per mode, and response times include the Groq API call so they vary between runs. A retrieval hit does not prove the answer text is correct. `MIN_DENSE_SCORE` (default 0.15) is a starting value; `evaluate.py` prints each question's top score so the threshold can be tuned.
 
 ## Tests
 
@@ -204,7 +214,7 @@ The decision of the appellate authority is binding and final on all parties [Sou
 
 ## Evaluation
 
-Test set: 25 hand-written questions on 2 public PDFs (an HR grievance policy and an RTI FAQ; 19 pages, 88 chunks). 20 are answerable from the documents and 5 are not.
+Test set (original version; produced before the overlap fix described in `CHANGES.md`): 25 hand-written questions on 2 public PDFs (an HR grievance policy and an RTI FAQ; 19 pages, 88 chunks). 20 are answerable from the documents and 5 are not.
 
 | Metric | Result |
 |---|---|

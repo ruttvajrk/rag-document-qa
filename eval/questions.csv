@@ -1,28 +1,26 @@
 question,type,expected_source,expected_page
-
-
-"Which category of employees is covered by the grievance management policy?",in_doc,grievance_policy.pdf,2
-"Before a salary calculation error can be raised on SPEAK UP, what must the employee have done first?",in_doc,grievance_policy.pdf,3
-"Are complaints about promotions or medical insurance handled through this grievance system?",in_doc,grievance_policy.pdf,4
-"Who takes the final decision if a grievance is raised against a BU HR Head who is also a GRC member?",in_doc,grievance_policy.pdf,4
-"Which person is the only one given access to the Oracle grievance tool?",in_doc,grievance_policy.pdf,5
-"At least how many on-roll employees must an establishment have to set up a Grievance Redressal Committee?",in_doc,grievance_policy.pdf,6
-"What is the upper limit on the number of nominated members in a BU grievance committee?",in_doc,grievance_policy.pdf,7
-"For how long does the chairman of the GRC serve?",in_doc,grievance_policy.pdf,7
-"For which types of grievances can the reporting manager be involved in the investigation?",in_doc,grievance_policy.pdf,9
-"Is the appellate authority allowed to start a new investigation on its own?",in_doc,grievance_policy.pdf,12
-"How can an employee add supporting documents while raising a grievance on the portal?",in_doc,grievance_policy.pdf,14
-"What does the investigator do in the third stage of the grievance process?",in_doc,grievance_policy.pdf,15
-"Will the identity of an employee who raises a genuine complaint be kept secret?",in_doc,grievance_policy.pdf,2
-"What fee must be paid to request information from a central government public authority?",in_doc,rti_faq_2012.pdf,2
-"Does an applicant from a below-poverty-line family have to pay the RTI fee?",in_doc,rti_faq_2012.pdf,2
-"How quickly must information be provided if it concerns a person's life or liberty?",in_doc,rti_faq_2012.pdf,3
-"Within how many days can a second appeal be filed with the Central Information Commission?",in_doc,rti_faq_2012.pdf,3
-"Is an Assistant Public Information Officer responsible for supplying the requested information?",in_doc,rti_faq_2012.pdf,1
-"In which languages can an RTI application be written?",in_doc,rti_faq_2012.pdf,4
-"Are intelligence and security agencies required to share information under the RTI Act?",in_doc,rti_faq_2012.pdf,4
-"How many days of maternity leave do Adani employees get?",out_of_doc,,
-"What notice period must an employee serve before resigning?",out_of_doc,,
-"What penalty can be imposed on a Public Information Officer for delaying information?",out_of_doc,,
-"What is the capital of Australia?",out_of_doc,,
-"Who won the 2011 Cricket World Cup?",out_of_doc,,
+Who does the grievance handling procedure apply to?,in_doc,grasim-grievance-handling-policy-fy21.pdf,3
+Are grievances raised by employees covered by this policy?,in_doc,grasim-grievance-handling-policy-fy21.pdf,3
+Who is the Grievance Officer and what email address should stakeholders write to?,in_doc,grasim-grievance-handling-policy-fy21.pdf,3
+Within how many working days must a grievance be acknowledged?,in_doc,grasim-grievance-handling-policy-fy21.pdf,6
+How long after a grievance is resolved does the stakeholder officer contact the stakeholder again?,in_doc,grasim-grievance-handling-policy-fy21.pdf,6
+Who makes up the Grievance Committee?,in_doc,grasim-grievance-handling-policy-fy21.pdf,4
+What are the responsibilities of the Stakeholder Contact Officer?,in_doc,grasim-grievance-handling-policy-fy21.pdf,4
+What does the stakeholder officer do after the investigation to resolve a grievance?,in_doc,grasim-grievance-handling-policy-fy21.pdf,6
+How are grievance records stored and kept confidential?,in_doc,grasim-grievance-handling-policy-fy21.pdf,6
+What does Annex A require about segregation of duties?,in_doc,iso27001.pdf,17
+Which clauses of ISO 27001 cannot be excluded if an organization claims conformity?,in_doc,iso27001.pdf,7
+What must an organization determine about interested parties for its information security management system?,in_doc,iso27001.pdf,7
+What must the information security policy include?,in_doc,iso27001.pdf,9
+Who must approve the information security risk treatment plan and accept the residual risks?,in_doc,iso27001.pdf,11
+What requirements must information security objectives meet?,in_doc,iso27001.pdf,11
+What must the organization ensure when creating and updating documented information?,in_doc,iso27001.pdf,13
+What must a management review take into account as inputs?,in_doc,iso27001.pdf,15
+What must an organization do when a nonconformity occurs?,in_doc,iso27001.pdf,16
+What does Annex A require for clear desk and clear screen?,in_doc,iso27001.pdf,21
+What does Annex A require for protection against malware?,in_doc,iso27001.pdf,22
+What is the maximum compensation Grasim pays to a community member for a grievance?,out_of_doc,,
+What is the current share price of Grasim Industries?,out_of_doc,,
+How much does an auditor charge for ISO 27001 certification?,out_of_doc,,
+Which cloud provider does ISO 27001 require organizations to use?,out_of_doc,,
+What is the recipe for a chocolate cake?,out_of_doc,,

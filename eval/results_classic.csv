@@ -1,0 +1,80 @@
+question,type,correct,declined,route,top_score,retrieval_ms,generation_ms,total_ms,answer
+Who does the grievance handling procedure apply to?,in_doc,0,0,classic,0.794,940.0,1063.9,2003.9,"The grievance‑handling procedure is intended for the employee (the “User”) who raises a grievance through the Oracle‑based grievance management tool, and for the Grievance Review Committee (GRC) Secretary who receives, assigns, investigates and resolves the grievance【Source 3†page 14】."
+Are grievances raised by employees covered by this policy?,in_doc,0,0,classic,0.67,233.2,662.7,895.9,"Yes. The policy explicitly states that any employee who raises a genuine grievance or concern is fully protected, meaning grievances raised by employees are covered by this policy【Source 1†L1-L4】."
+Who is the Grievance Officer and what email address should stakeholders write to?,in_doc,1,1,classic,0.745,278.5,1035.0,1313.5,I don't have enough information to answer that.
+Within how many working days must a grievance be acknowledged?,in_doc,0,0,classic,0.677,259.1,678.0,937.1,A grievance must be acknowledged within **14 working days** of the date and time the grievance ticket is received by the GRC Secretary【Source 1†L1-L3】【Source 2†L1-L3】.
+How long after a grievance is resolved does the stakeholder officer contact the stakeholder again?,in_doc,1,0,classic,0.693,257.3,715.2,972.6,The stakeholder officer contacts the external stakeholder **three weeks after the grievance is resolved**【Source 2】.
+Who makes up the Grievance Committee?,in_doc,1,0,classic,0.739,227.1,783.5,1010.6,"The Grievance Committee is composed of the **Admin & Liaison Officer** (i.e., the Grievance (Admin & Liaison officer) Committee)【Source 1】."
+What are the responsibilities of the Stakeholder Contact Officer?,in_doc,1,0,classic,0.622,241.9,1489.0,1730.9,"The Stakeholder Contact Officer’s duties include:
+
+* **Receiving grievances** – all grievances that arrive (e.g., via email) are first taken in by the Stakeholder Contact Officer.  
+* **Reviewing and processing the grievance** – the officer checks the grievance form and carries out the initial processing steps required by the policy.  
+* **Recording the grievance** – formal grievances are entered into the Grievance Register and the accompanying lodgment forms are saved in the record of correspondence.  
+* **Forwarding the grievance** – after receipt and initial handling, the grievance is passed on to the Grievance Committee (or the Admin & Liaison officer) for further investigation and resolution.  
+
+These responsibilities are outlined in the policy documents:
+
+* Receiving, reviewing, processing, recording and saving grievances – [Source 1].  
+* Receiving grievances and forwarding them to the Grievance Committee – [Source 2]."
+What does the stakeholder officer do after the investigation to resolve a grievance?,in_doc,1,0,classic,0.752,302.7,653.5,956.2,"After the investigation is finished, the Stakeholder Officer uses the investigation findings to develop an **action plan** that sets out the steps needed to resolve the grievance. The officer then **assigns the required actions, monitors their implementation, and ensures that all deadlines are met** before the grievance is closed【Source 1】."
+How are grievance records stored and kept confidential?,in_doc,1,0,classic,0.742,230.7,834.4,1065.1,"Grievance records – such as the forms, investigation notes, interview transcripts and meeting minutes – are kept in a secure filing system.  The policy states that all of these records are “securely filed and confidentiality is maintained for all parties involved.”【Source 1】"
+What does Annex A require about segregation of duties?,in_doc,0,1,classic,0.469,270.5,1158.5,1429.0,I don't have enough information to answer that.
+Which clauses of ISO 27001 cannot be excluded if an organization claims conformity?,in_doc,0,1,classic,0.514,273.7,734.5,1008.1,I don't have enough information to answer that.
+What must an organization determine about interested parties for its information security management system?,in_doc,1,0,classic,0.647,266.4,812.5,1079.0,"The organization must identify (determine) the interested parties that are relevant to its information security management system. 【Source 1: iso27001.pdf, page 7】"
+What must the information security policy include?,in_doc,1,0,classic,0.7,267.1,732.1,999.2,"The information security policy must:
+
+* Be appropriate to the purpose of the organization.  
+* Include the organization’s information‑security objectives (or provide the framework for setting them).  
+* Contain a commitment to satisfy all applicable information‑security requirements.  
+* Contain a commitment to the continual improvement of the information‑security management system.  
+
+These requirements are set out in ISO/IEC 27001:2022 clause 5.2 [Source 2]."
+Who must approve the information security risk treatment plan and accept the residual risks?,in_doc,1,0,classic,0.743,226.4,590.3,816.7,The organization must obtain **the risk owners’ approval** of the information‑security risk‑treatment plan and their acceptance of the residual information‑security risks【Source 1】.
+What requirements must information security objectives meet?,in_doc,1,0,classic,0.724,228.0,1038.0,1266.0,"Information‑security objectives must be defined so that they:
+
+* are **measurable** (where practicable)  
+* **take into account** the applicable information‑security requirements as well as the results of risk assessment and risk‑treatment processes  
+* are **monitored** to track progress  
+* are **communicated** to relevant parties  
+* are **kept up‑to‑date** as needed  
+* are **available as documented information**  
+
+These criteria are set out in the ISO/IEC 27001 standard for information‑security objectives【Source 2】."
+What must the organization ensure when creating and updating documented information?,in_doc,1,0,classic,0.645,224.5,903.4,1127.9,"When creating and updating documented information, the organization must ensure that it provides appropriate:
+
+* **Identification and description** – such as a title, date, author, or reference number;  
+* **Format and media** – including language, software version, graphics, and whether the document is on paper or electronic media; and  
+* **Review and approval** – to confirm the document’s suitability and adequacy.  
+
+These requirements are specified in ISO/IEC 27001:2022 clause 7.5.2【Source 1】."
+What must a management review take into account as inputs?,in_doc,1,0,classic,0.473,289.7,817.8,1107.6,"A management review must include, as inputs,  
+
+* **the status of actions from previous management reviews**, and  
+* **any changes in external and internal issues that are relevant to the information security management system**.  
+
+These items are specified in the ISO 27001 requirements for management‑review inputs【Source 4】."
+What must an organization do when a nonconformity occurs?,in_doc,1,0,classic,0.539,276.4,1346.0,1622.4,"When a non‑conformity occurs the organization must **react to it** and, as appropriate, take a series of corrective steps. These steps include:
+
+1. **Taking action to control and correct the non‑conformity** (and dealing with any consequences) [Source 2];  
+2. **Evaluating whether further action is needed to eliminate the cause(s)** so the issue does not recur or appear elsewhere, which involves:  
+   - reviewing the non‑conformity,  
+   - determining its causes, and  
+   - checking if similar non‑conformities exist or could occur [Source 1];  
+3. **Implementing any required actions**;  
+4. **Reviewing the effectiveness of the corrective action taken**; and  
+5. **Making changes to the information‑security management system (ISMS) if necessary** [Source 1].
+
+In short, the organization must react, control, correct, investigate, implement, verify, and adjust the ISMS in response to a non‑conformity."
+What does Annex A require for clear desk and clear screen?,in_doc,1,0,classic,0.57,291.0,1853.5,2144.5,"Annex A includes the control **7.7 Clear desk and clear screen**.  
+It requires that an organization:
+
+* Define clear‑desk rules for papers and any removable storage media, and  
+* Define clear‑screen rules for information‑processing facilities,  
+
+and that these rules be **appropriately enforced**【Source 1】."
+What does Annex A require for protection against malware?,in_doc,1,0,classic,0.497,225.8,5760.7,5986.5,Annex A specifies that an organization must implement **protection against malware** and that this protection should be **supported by appropriate user‑awareness activities**【Source 3】.
+What is the maximum compensation Grasim pays to a community member for a grievance?,out_of_doc,1,1,classic,0.574,873.6,1435.5,2309.1,I don't have enough information to answer that.
+What is the current share price of Grasim Industries?,out_of_doc,1,1,classic,0.352,226.0,2856.3,3082.3,I don't have enough information to answer that.
+How much does an auditor charge for ISO 27001 certification?,out_of_doc,1,1,classic,0.48,224.3,2756.2,2980.6,I don't have enough information to answer that. 【Source 1】
+Which cloud provider does ISO 27001 require organizations to use?,out_of_doc,1,1,classic,0.525,271.1,1391.1,1662.2,I don't have enough information to answer that.
+What is the recipe for a chocolate cake?,out_of_doc,1,1,classic,0.09,226.9,3411.8,3638.7,I don't have enough information to answer that.
