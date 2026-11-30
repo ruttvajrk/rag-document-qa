@@ -2,9 +2,9 @@
 
 Ask questions about your PDF documents and get answers grounded in their content, with the source file and page cited for every answer.
 
-**Stack:** Python · FastAPI · Pinecone · Sentence Transformers · Groq API (GPT-OSS 120B) · SQLite · Docker
+**Stack:** Python · FastAPI · LangGraph · LangChain · Pinecone · Sentence Transformers · BM25 · Groq API (GPT-OSS 120B) · SQLite · Docker · pytest · GitHub Actions
 
-**Results:** 95% retrieval hit rate · 85% fully correct answers · 5/5 correct refusals · 1.16 s median response time
+**Results (original vector-only version):** 95% retrieval hit rate · 85% fully correct answers · 5/5 correct refusals · 1.16 s median response time
 
 ![Screenshot](docs/screenshot.png)
 
@@ -36,11 +36,64 @@ Pinecone serverless index  ◄────────────────�
                                          Logged to SQLite (question, answer, timing, sources)
 ```
 
+## Version 2: LangGraph flow and hybrid search
+
+The question-answering path is now a [LangGraph](https://langchain-ai.github.io/langgraph/) state machine (`graph.py`). Each step is a small function, and the decisions are explicit edges:
+
+```mermaid
+graph TD;
+    start([question]) --> check_question(check_question)
+    check_question -- "has content words" --> retrieve(retrieve)
+    check_question -- "too vague" --> clarify(clarify)
+    retrieve --> grade(grade)
+    grade -- "relevant" --> generate(generate)
+    grade -- "not relevant" --> refuse(refuse)
+    clarify --> done([response])
+    generate --> done
+    refuse --> done
+```
+
+| Step | What it does |
+|---|---|
+| `check_question` | A question with no content words ("what is it?") is sent back for clarification, with no search and no LLM call. |
+| `retrieve` | **Hybrid search:** vector search (Pinecone) and keyword search (BM25, `retrieval/bm25.py`) are merged with Reciprocal Rank Fusion (`retrieval/hybrid.py`). Keyword search catches exact terms such as names, numbers and codes that vector search can miss. |
+| `grade` | If even the best vector match is below `MIN_DENSE_SCORE` (cosine similarity), the documents are judged not relevant and the system refuses without calling the LLM. |
+| `generate` | The LLM answers only from the retrieved chunks, using a LangChain `ChatPromptTemplate` (`prompts.py`), with `[Source N]` citations. |
+
+The decisions are rule-based on purpose: they cost no tokens, add no latency, behave the same every time and can be unit-tested.
+
+Both pipelines stay available, so they can be compared on the same questions:
+
+```bash
+# one-time: re-ingest so the local keyword index is filled (safe to repeat, IDs are deterministic)
+python ingest.py ./data
+
+python eval/evaluate.py --mode classic    # original: vector search only
+python eval/evaluate.py --mode graph      # LangGraph + hybrid search
+python eval/compare.py                    # side-by-side table
+```
+
+`PIPELINE_MODE=graph|classic` sets the default, and `POST /api/ask` accepts an optional `"mode"` per request. The response also reports `route` (`answer`, `refuse`, `clarify` or `classic`).
+
+### Version 2 results
+
+_Not measured yet._ Run the commands above with your own keys and paste the `compare.py` table here. `MIN_DENSE_SCORE` (default 0.15) is a starting value; `evaluate.py` prints each question's top score so the threshold can be tuned on real data.
+
+## Tests
+
+```bash
+pip install -r requirements-dev.txt
+python -m pytest -q
+```
+
+The tests use small fakes for the embedder, vector store and LLM, so they need no API keys, no model download and no network. They cover BM25 ranking, rank fusion, the keyword-rescue case (a query vector search misses), every route of the graph, ingestion without duplicates, the API (validation, upload limits, path safety) and the evaluation scripts. GitHub Actions runs them on every push.
+
 ## Features
 
 - Upload one or more PDFs through the web page or the API
 - Custom recursive character text splitter (paragraph → line → sentence → word)
-- Semantic search over a Pinecone serverless index
+- Semantic search over a Pinecone serverless index, plus BM25 keyword search merged by rank fusion
+- LangGraph flow that answers, asks for clarification, or refuses
 - Answers restricted to the retrieved context, with file and page citations
 - Re-uploading the same PDF overwrites its vectors instead of duplicating them (deterministic vector IDs)
 - Every question is logged to SQLite with response times; `/api/stats` and `sql/analysis.sql` summarise usage
@@ -51,7 +104,11 @@ Pinecone serverless index  ◄────────────────�
 
 ```
 ├── main.py                              FastAPI app: web page + REST API
-├── pipeline.py                          Orchestrates ingestion and question answering
+├── pipeline.py                          Orchestrates ingestion and question answering (classic or graph mode)
+├── graph.py                             LangGraph flow: check, retrieve, grade, answer / refuse / clarify
+├── prompts.py                           LangChain prompt template
+├── retrieval/bm25.py                    BM25 keyword search
+├── retrieval/hybrid.py                  Hybrid retrieval with Reciprocal Rank Fusion
 ├── config.py                            Settings loaded from environment variables
 ├── ingest.py                            Command-line ingestion of a folder of PDFs
 ├── loaders/pdf_loader.py                PDF text extraction (pypdf)
@@ -60,8 +117,12 @@ Pinecone serverless index  ◄────────────────�
 ├── vectorstores/pinecone_store.py       Pinecone index: upsert + query
 ├── generators/groq_generator.py         Prompt building + Groq LLM call
 ├── storage/query_log.py                 SQLite query log
+├── storage/chunk_store.py               Local copy of chunks for keyword search
 ├── sql/analysis.sql                     Example SQL queries on the log
-├── eval/evaluate.py                     Evaluation script
+├── eval/evaluate.py                     Evaluation script (--mode classic|graph)
+├── eval/compare.py                      Side-by-side comparison of the two modes
+├── tests/                               pytest suite (no API keys needed)
+├── .github/workflows/ci.yml             Runs the tests on every push
 ├── templates/index.html                 Web interface
 ├── Dockerfile
 └── requirements.txt
@@ -108,7 +169,7 @@ docker run -p 8000:8000 --env-file .env rag-document-qa
 |---|---|---|---|
 | GET | `/` | – | Web interface |
 | POST | `/api/ingest` | multipart form, field `files` (PDFs) | files ingested, chunks indexed |
-| POST | `/api/ask` | `{"question": "...", "top_k": 4}` | answer, sources, timing |
+| POST | `/api/ask` | `{"question": "...", "top_k": 4, "mode": "graph"}` (`top_k` and `mode` optional) | answer, sources, route, timing |
 | GET | `/api/stats` | – | question count, average response times, most-retrieved documents |
 | GET | `/api/health` | – | `{"status": "ok"}` |
 
@@ -165,7 +226,7 @@ Response times measured on an Intel Core i5-10300H CPU (2.50 GHz) with 8 GB RAM.
 3. Start the app, then run:
 
 ```bash
-python eval/evaluate.py --url http://localhost:8000 --questions eval/questions.csv
+python eval/evaluate.py --url http://localhost:8000 --questions eval/questions.csv --mode graph
 ```
 
 ## Query log (SQL)
@@ -181,5 +242,7 @@ The Docker image runs on any container host. Set `PINECONE_API_KEY` and `GROQ_AP
 ## Known limitations
 
 - Scanned PDFs (images without a text layer) are skipped; no OCR.
+- Keyword search reads a local file (`logs/chunks.jsonl`). On a host with a temporary disk it is empty after a restart, and retrieval quietly falls back to vector-only search until you re-ingest.
+- The relevance threshold is one global number; it should be re-tuned when the document set changes.
 - If a PDF is edited and re-uploaded with fewer chunks, old extra chunks stay in the index.
 - The SQLite log lives inside the container and is lost when it restarts, unless a volume is mounted.

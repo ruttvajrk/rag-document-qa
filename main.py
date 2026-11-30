@@ -18,7 +18,9 @@ Run in Docker (see Dockerfile):
 
 import os
 import shutil
+from contextlib import asynccontextmanager
 from pathlib import Path
+from typing import Literal
 
 from fastapi import FastAPI, UploadFile, File, HTTPException, Request
 from fastapi.responses import HTMLResponse
@@ -30,7 +32,18 @@ from config import config
 from pipeline import RAGPipeline
 from storage.query_log import QueryLogger
 
-app = FastAPI(title="RAG Pipeline with Pinecone")
+
+@asynccontextmanager
+async def lifespan(app: FastAPI):
+    # The pipeline connects to Pinecone and loads the embedding model once, at startup,
+    # so the model is not reloaded on every request.
+    global rag_pipeline, query_logger
+    rag_pipeline = RAGPipeline()
+    query_logger = QueryLogger(config.QUERY_LOG_DB)
+    yield
+
+
+app = FastAPI(title="RAG Pipeline with Pinecone", lifespan=lifespan)
 
 BASE_DIR = Path(__file__).resolve().parent
 UPLOAD_DIR = BASE_DIR / "data"
@@ -39,23 +52,15 @@ UPLOAD_DIR.mkdir(exist_ok=True)
 app.mount("/static", StaticFiles(directory=str(BASE_DIR / "static")), name="static")
 templates = Jinja2Templates(directory=str(BASE_DIR / "templates"))
 
-# The pipeline connects to Pinecone + loads the embedding model on startup.
-# Keeping this as a module-level singleton avoids reloading the model
-# on every request.
 rag_pipeline: RAGPipeline | None = None
 query_logger: QueryLogger | None = None
-
-
-@app.on_event("startup")
-def load_pipeline():
-    global rag_pipeline, query_logger
-    rag_pipeline = RAGPipeline()
-    query_logger = QueryLogger(config.QUERY_LOG_DB)
 
 
 class AskRequest(BaseModel):
     question: str
     top_k: int | None = None
+    # "graph" (LangGraph + hybrid search) or "classic" (vector search only). Default: PIPELINE_MODE.
+    mode: Literal["graph", "classic"] | None = None
 
 
 @app.get("/", response_class=HTMLResponse)
@@ -113,7 +118,7 @@ def ask(payload: AskRequest):
     if not payload.question.strip():
         raise HTTPException(status_code=400, detail="Question cannot be empty")
 
-    result = rag_pipeline.ask(payload.question, top_k=payload.top_k)
+    result = rag_pipeline.ask(payload.question, top_k=payload.top_k, mode=payload.mode)
     query_logger.log(
         question=payload.question,
         answer=result["answer"],

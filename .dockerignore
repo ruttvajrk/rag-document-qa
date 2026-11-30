@@ -9,3 +9,5 @@ logs/
 data/*.pdf
 eval/results.csv
 eval/summary.json
+tests/
+.github/

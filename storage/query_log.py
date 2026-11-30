@@ -12,6 +12,7 @@ Two tables:
 
 import os
 import sqlite3
+from contextlib import closing
 from datetime import datetime, timezone
 from typing import Dict, List
 
@@ -50,7 +51,7 @@ class QueryLogger:
         folder = os.path.dirname(db_path)
         if folder:
             os.makedirs(folder, exist_ok=True)
-        with self._connect() as conn:
+        with closing(self._connect()) as conn, conn:
             conn.executescript(SCHEMA)
 
     def _connect(self) -> sqlite3.Connection:
@@ -68,7 +69,7 @@ class QueryLogger:
         top_score = max((s.get("score", 0.0) for s in sources), default=None)
         declined = int(REFUSAL_TEXT.lower() in answer.lower())
 
-        with self._connect() as conn:
+        with closing(self._connect()) as conn, conn:
             cur = conn.execute(
                 """INSERT INTO queries
                    (asked_at, question, answer, top_k, retrieval_ms,
@@ -98,7 +99,7 @@ class QueryLogger:
 
     def stats(self) -> Dict:
         """Summary numbers for the /api/stats endpoint."""
-        with self._connect() as conn:
+        with closing(self._connect()) as conn:
             row = conn.execute(
                 """SELECT COUNT(*),
                           ROUND(AVG(total_ms), 1),

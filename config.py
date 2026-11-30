@@ -34,6 +34,17 @@ class Config:
     # ---------------- Retrieval ----------------
     TOP_K: int = int(os.getenv("TOP_K", "4"))
 
+    # ---------------- Hybrid retrieval + graph ----------------
+    # "graph": LangGraph flow with hybrid search. "classic": the original vector-only pipeline.
+    PIPELINE_MODE: str = os.getenv("PIPELINE_MODE", "graph")
+    # Candidates fetched from each search (vector and keyword) before they are merged.
+    RETRIEVAL_CANDIDATES: int = int(os.getenv("RETRIEVAL_CANDIDATES", "20"))
+    # If the best vector match is below this cosine similarity, refuse instead of asking the LLM.
+    # Tune it with eval/evaluate.py (it prints each question's top score).
+    MIN_DENSE_SCORE: float = float(os.getenv("MIN_DENSE_SCORE", "0.15"))
+    # Local copy of every chunk, needed for keyword search.
+    CHUNK_STORE_PATH: str = os.getenv("CHUNK_STORE_PATH", "./logs/chunks.jsonl")
+
     # ---------------- Generation (Groq) ----------------
     GROQ_API_KEY: str = os.getenv("GROQ_API_KEY", "")
     GROQ_MODEL: str = os.getenv("GROQ_MODEL", "openai/gpt-oss-120b")

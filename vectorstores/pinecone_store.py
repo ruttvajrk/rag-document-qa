@@ -7,9 +7,9 @@ chunk embeddings, and runs similarity search queries.
 Uses the modern Pinecone SDK (pinecone>=3.0) with serverless indexes.
 """
 
-import hashlib
 from typing import List, Dict
 from pinecone import Pinecone, ServerlessSpec
+from vectorstores.ids import chunk_id
 
 
 class PineconeStore:
@@ -47,8 +47,7 @@ class PineconeStore:
             meta = chunk["metadata"]
             # Deterministic ID: the same file/page/chunk always gets the same ID,
             # so re-uploading a PDF overwrites its vectors instead of duplicating them.
-            key = f"{meta.get('source')}|{meta.get('page')}|{meta.get('chunk_id')}"
-            vector_id = hashlib.sha1(key.encode("utf-8")).hexdigest()
+            vector_id = chunk_id(meta)
             vectors.append(
                 {
                     "id": vector_id,
@@ -80,6 +79,7 @@ class PineconeStore:
             metadata = match.get("metadata", {})
             matches.append(
                 {
+                    "id": match.get("id"),
                     "text": metadata.get("text", ""),
                     "source": metadata.get("source", "unknown"),
                     "page": metadata.get("page", "?"),

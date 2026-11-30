@@ -17,6 +17,8 @@ current list):
 from typing import List, Dict
 from groq import Groq
 
+from prompts import build_messages
+
 
 class GroqGenerator:
     def __init__(
@@ -35,25 +37,7 @@ class GroqGenerator:
         self.temperature = temperature
 
     def _build_messages(self, question: str, matches: List[Dict]) -> List[Dict]:
-        context_blocks = []
-        for i, match in enumerate(matches, start=1):
-            context_blocks.append(
-                f"[Source {i}: {match['source']}, page {match['page']}]\n{match['text']}"
-            )
-        context = "\n\n".join(context_blocks)
-
-        system_prompt = (
-            "You are a helpful assistant answering questions using only the "
-            "provided context. If the answer is not contained in the context, "
-            "say \"I don't have enough information to answer that.\" "
-            "Cite sources using their [Source N] label when relevant."
-        )
-        user_prompt = f"Context:\n{context}\n\nQuestion: {question}\n\nAnswer:"
-
-        return [
-            {"role": "system", "content": system_prompt},
-            {"role": "user", "content": user_prompt},
-        ]
+        return build_messages(question, matches)  # LangChain prompt template, see prompts.py
 
     def generate(self, question: str, matches: List[Dict]) -> str:
         """
