@@ -214,9 +214,7 @@ The decision of the appellate authority is binding and final on all parties [Sou
 
 ## Evaluation
 
-(original version)
 
-| Metric | Result |
 |---|---|
 | Retrieval hit rate (expected page in top-4) | 19/20 (95%) |
 | Answers fully correct (manually checked) | 17/20 (85%) |
