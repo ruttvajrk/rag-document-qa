@@ -215,15 +215,6 @@ The decision of the appellate authority is binding and final on all parties [Sou
 ## Evaluation
 
 
-|---|---|
-| Retrieval hit rate (expected page in top-4) | 19/20 (95%) |
-| Answers fully correct (manually checked) | 17/20 (85%) |
-| Correct refusals on out-of-document questions | 5/5 |
-| Median / average response time | 1.16 s / 1.81 s (retrieval 0.57 s + generation 1.25 s) |
-
-Response times measured on an Intel Core i5-10300H CPU (2.50 GHz) with 8 GB RAM.
-
-**Errors found:** the model once misread an exclusion list (answered that promotions are covered when the policy excludes them), and once retrieval returned a general rule instead of a specific exception on another page. One answer was incomplete.
 
 **Model change:** Groq retired `llama-3.3-70b-versatile` in August 2026; the app now uses `openai/gpt-oss-120b`, set via `GROQ_MODEL` in `.env`.
 
