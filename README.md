@@ -214,7 +214,7 @@ The decision of the appellate authority is binding and final on all parties [Sou
 
 ## Evaluation
 
-Test set (original version; produced before the overlap fix described in `CHANGES.md`): 25 hand-written questions on 2 public PDFs (an HR grievance policy and an RTI FAQ; 19 pages, 88 chunks). 20 are answerable from the documents and 5 are not.
+(original version)
 
 | Metric | Result |
 |---|---|
