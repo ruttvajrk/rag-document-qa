@@ -10,7 +10,7 @@ Ask questions about your PDF documents and get answers grounded in their content
 
 ---
 
-## How it works
+## How it works: version 1 (vector search only; version 2 is below)
 
 ```
                  INGESTION                                      QUESTION ANSWERING
@@ -214,7 +214,7 @@ The decision of the appellate authority is binding and final on all parties [Sou
 
 ## Evaluation
 
-
+The results are in the Version 2 section above. To repeat them, follow the steps below.
 
 **Model change:** Groq retired `llama-3.3-70b-versatile` in August 2026; the app now uses `openai/gpt-oss-120b`, set via `GROQ_MODEL` in `.env`.
 
