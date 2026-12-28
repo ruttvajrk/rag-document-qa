@@ -1,5 +1,7 @@
 # RAG Document Q&A System
 
+> **Client project.** This public code is a separate version built on non-client data. The results shown here come from this version.
+
 Ask questions about your PDF documents and get answers grounded in their content, with the source file and page cited for every answer.
 
 **Stack:** Python · FastAPI · LangGraph · LangChain · Pinecone · Sentence Transformers · BM25 · Groq API (GPT-OSS 120B) · SQLite · Docker · pytest · GitHub Actions
